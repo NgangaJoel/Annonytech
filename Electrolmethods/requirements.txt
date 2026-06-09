@@ -1,0 +1,27 @@
+# Core
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-dotenv==1.0.1
+
+# Database
+asyncpg==0.29.0
+sqlalchemy==2.0.30
+
+# Redis
+redis==5.0.4
+
+# Monitoring
+prometheus-client==0.20.0
+
+# STV / Voting algorithms
+# droop         # install separately: pip install droop
+# python-votesim  # install separately from GitHub
+
+# Testing
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx==0.27.0
+
+# Utilities
+python-multipart==0.0.9

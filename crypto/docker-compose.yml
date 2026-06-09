@@ -1,0 +1,42 @@
+# crypto/docker-compose.yml
+#
+# Spins up ONLY the Python crypto service.
+# Postgres and Node/Express run outside Docker on the host machine:
+#   - Postgres  → host port 5433
+#   - Node/Express (server.js) → host port 5000
+# Inside the container both are reached via host.docker.internal.
+
+services:
+  crypto:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: evoting_crypto
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      # ── Crypto service port ──────────────────────────────
+      CRYPTO_PORT: 8001
+
+      # ── Postgres on host (your local instance) ───────────
+      DB_HOST:     host.docker.internal
+      DB_PORT:     5433
+      DB_USER:     postgres
+      DB_PASSWORD: "123456789"
+      DB_NAME:     evoting_system
+
+      # ── Node backend on host ─────────────────────────────
+      NODEJS_API_URL: http://host.docker.internal:5000
+
+      # ── Election ─────────────────────────────────────────
+      ELECTION_ID: ELECTION_2026
+      ADMIN_EMAIL: admin@example.com
+
+    extra_hosts:
+      # Lets the container resolve host.docker.internal → your PC
+      - "host.docker.internal:host-gateway"
+
+    volumes:
+      - ./databases:/app/databases
+      - ./keys:/app/keys
